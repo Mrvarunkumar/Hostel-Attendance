@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Attendance - Face Verification</title>
+    <link rel="stylesheet" href="../static/CSS/attendace.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-button">
+        <span class="back-icon">←</span>
+        <span>Back to Home</span>
+    </a>
+
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="icon-wrapper">
+                <span class="header-icon">📸</span>
+            </div>
+            <h1>Mark Your Attendance</h1>
+            <p class="subtitle">Complete face verification to mark attendance</p>
+        </div>
+        
+        <form id="attendanceForm" action="/submit_attendance" method="post">
+            <!-- USN Input Section -->
+            <div class="input-group">
+                <label for="student_USN">
+                    <span class="label-icon">🎓</span>
+                    Student USN
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" 
+                           id="student_USN" 
+                           name="student_USN" 
+                           placeholder="Enter USN (e.g., 3VY24AD000)" 
+                           required
+                           autocomplete="off">
+                    <span class="input-focus-border"></span>
+                </div>
+            </div>
+
+            <!-- Biometric Verification Section -->
+            <div class="verification-section">
+                <label class="section-label">
+                    <span class="label-icon">🔐</span>
+                    Face Verification
+                </label>
+                
+                <div class="biometric-section">
+                    <!-- Camera Container -->
+                    <div class="camera-container">
+                        <!-- Scanning Frame Overlay -->
+                        <div class="scan-frame" id="scanFrame">
+                            <div class="corner corner-tl"></div>
+                            <div class="corner corner-tr"></div>
+                            <div class="corner corner-bl"></div>
+                            <div class="corner corner-br"></div>
+                            <div class="scan-line"></div>
+                        </div>
+
+                        <!-- Camera Placeholder -->
+                        <div id="cameraPlaceholder" class="camera-placeholder">
+                            <div class="placeholder-content">
+                                <span class="placeholder-icon">📷</span>
+                                <p>Initializing Camera...</p>
+                                <div class="loading-dots">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Video Feed -->
+                        <video id="videoElement" class="camera-feed" autoplay playsinline muted></video>
+                        
+                        <!-- Success Overlay -->
+                        <div class="success-overlay" id="successOverlay">
+                            <div class="success-checkmark">
+                                <div class="check-icon">
+                                    <span class="icon-line line-tip"></span>
+                                    <span class="icon-line line-long"></span>
+                                    <div class="icon-circle"></div>
+                                    <div class="icon-fix"></div>
+                                </div>
+                            </div>
+                            <p class="success-text">Verified!</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Status Message -->
+                    <div class="status-container">
+                        <div id="status-msg" class="status-message">
+                            <span class="status-icon">⏳</span>
+                            <span class="status-text">Waiting for permissions...</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Verify Button -->
+                    <button type="button" id="verifyBtn" class="btn btn-verify">
+                        <span class="btn-icon">🔍</span>
+                        <span class="btn-text">Scan Face to Verify</span>
+                        <span class="btn-shine"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" class="btn btn-submit" disabled>
+                <span class="btn-icon">✓</span>
+                <span class="btn-text">Mark Attendance</span>
+                <span class="btn-shine"></span>
+            </button>
+
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-step completed">
+                    <div class="step-circle">1</div>
+                    <span class="step-label">Enter USN</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" id="verifyStep">
+                    <div class="step-circle">2</div>
+                    <span class="step-label">Verify Face</span>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step" id="submitStep">
+                    <div class="step-circle">3</div>
+                    <span class="step-label">Submit</span>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">🎉</div>
+            <h2>Attendance Marked!</h2>
+            <p id="modalMessage">Your attendance has been recorded successfully.</p>
+            <button class="modal-btn" id="modalClose">Done</button>
+        </div>
+    </div>
+
+    <script src="../static/Java/attendance.js"></script>
+</body>
+</html>

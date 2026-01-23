@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin-login</title>
+    <link rel="stylesheet" href="../static/CSS/admin.css">
+</head>
+<body>
+    <ul class="bg-circles">
+        <li></li><li></li><li></li><li></li><li></li>
+    </ul>
+
+    <div class="login-container">
+        <h1>Admin Login Page</h1>
+        <form id="loginForm" action="/admin_dashboard" method="post">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                <span class="toggle-password" id="togglePassword">SHOW</span>
+            </div>
+            <button type="submit" id="loginButton" onclick="window.location.href='/admin_dashboard.html'">
+                <span class="button-text">Login</span>
+                <div class="spinner"></div>
+            </button>
+        </form>
+    </div>
+    <script src="../static/Java/admin.js"></script>
+
+</body>
+</html>
